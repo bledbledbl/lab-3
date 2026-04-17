@@ -121,8 +121,20 @@ Pair * searchMap(HashMap * map,  char * key) {
 // Recuerde actualizar la variable size.
 
 void eraseMap(HashMap * map,  char * key) {    
+    long pos = hash(key, map->capacity);
+    long inicial = pos;
+    
+    while(map->buckets[pos] != NULL){
+        if(strcmp(map->buckets[pos]->key, key) == 0){
+            map->buckets[pos]->key = NULL;
+            map->size--;
+            map->current = pos;
+            return;
+        }
 
-
+        pos = (pos + 1) % map->capacity;
+        if(pos == inicial) return;
+    } 
 }
 
 // 5. Implemente las funciones para recorrer la estructura: Pair * firstMap(HashMap * map) retorna el primer Pair válido del arreglo buckets. 
@@ -130,6 +142,8 @@ void eraseMap(HashMap * map,  char * key) {
 // Recuerde actualizar el índice.
 
 Pair * firstMap(HashMap * map) {
+
+            
 
     return NULL;
 }
