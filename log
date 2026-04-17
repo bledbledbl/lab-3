@@ -1,0 +1,17 @@
+Fri Apr 17 04:46:54 AM UTC 2026: 
+ hashmap.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+Compilation failed
+In file included from test.c:5:
+hashmap.c: In function ‘insertMap’:
+hashmap.c:87:5: error: unknown type name ‘pair’; did you mean ‘Pair’?
+   87 |     pair * par = createPair(key, value);
+      |     ^~~~
+      |     Pair
+hashmap.c:87:18: error: initialization of ‘int *’ from incompatible pointer type ‘Pair *’ [-Wincompatible-pointer-types]
+   87 |     pair * par = createPair(key, value);
+      |                  ^~~~~~~~~~
+hashmap.c:88:23: error: assignment to ‘Pair *’ from incompatible pointer type ‘int *’ [-Wincompatible-pointer-types]
+   88 |     map->buckets[pos] = par;
+      |                       ^
+f44628f

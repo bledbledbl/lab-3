@@ -46,7 +46,19 @@ int is_equal(void* key1, void* key2){
 
 HashMap * createMap(long capacity) {
 
-    return NULL;
+    HashMap * mapa = (HashMap *) malloc(sizeof(HashMap));
+    if(mapa == NULL) return NULL;
+
+    mapa->buckets = (Pair **) calloc(capacity, sizeof(Pair *));
+    if(mapa->buckets == NULL){
+        free(mapa);
+        return NULL;
+    }
+    mapa->size = 0;
+    mapa->capacity = capacity;
+    mapa->current = -1;
+    
+    return mapa;
 }
 
 // 2. Implemente la función void insertMap(HashMap * map, char * key, void * value). 
@@ -60,6 +72,23 @@ HashMap * createMap(long capacity) {
 
 void insertMap(HashMap * map, char * key, void * value) {
 
+    long pos = hash(key, map->capacity);
+
+    while(map->buckets[pos] != NULL && map->buckets[pos]->key != NULL){
+        if(strcmp(map->buckets[pos]->key, key) == 0){
+            map->buckets[pos]->value = value;
+            map->current = pos;
+            return;
+        }
+
+        pos = (pos + 1) % map->capacity;      
+    }
+
+    pair * par = createPair(key, value);
+    map->buckets[pos] = par;
+
+    map->size++;
+    map->current = pos;
 }
 
 // 3. Implemente la función Pair * searchMap(HashMap * map, char * key), la cual retorna el Pair asociado a la clave ingresada. 
