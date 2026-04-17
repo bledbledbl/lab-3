@@ -15,3 +15,9 @@ hashmap.c:88:23: error: assignment to ‘Pair *’ from incompatible pointer typ
    88 |     map->buckets[pos] = par;
       |                       ^
 f44628f
+Fri Apr 17 04:47:26 AM UTC 2026: 
+ hashmap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ tests:  5|4
+total_score: 20/60
+b0f96b3

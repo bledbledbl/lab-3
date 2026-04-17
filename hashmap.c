@@ -84,7 +84,7 @@ void insertMap(HashMap * map, char * key, void * value) {
         pos = (pos + 1) % map->capacity;      
     }
 
-    pair * par = createPair(key, value);
+    Pair * par = createPair(key, value);
     map->buckets[pos] = par;
 
     map->size++;
