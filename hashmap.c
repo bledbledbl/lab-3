@@ -47,13 +47,9 @@ int is_equal(void* key1, void* key2){
 HashMap * createMap(long capacity) {
 
     HashMap * mapa = (HashMap *) malloc(sizeof(HashMap));
-    if(mapa == NULL) return NULL;
 
     mapa->buckets = (Pair **) calloc(capacity, sizeof(Pair *));
-    if(mapa->buckets == NULL){
-        free(mapa);
-        return NULL;
-    }
+    
     mapa->size = 0;
     mapa->capacity = capacity;
     mapa->current = -1;
@@ -99,9 +95,9 @@ void insertMap(HashMap * map, char * key, void * value) {
 // Recuerde actualizar el índice current a la posición encontrada. Recuerde que el arreglo es circular.
 
 Pair * searchMap(HashMap * map,  char * key) {   
-
+    if(map == NULL || key == NULL) return NULL;
+    
     long pos = hash(key, map->capacity);
-
     while(map->buckets[pos] != NULL){
         if(strcmp(map->buckets[pos]->key, key)== 0){
             map->current = pos;
@@ -140,14 +136,24 @@ void eraseMap(HashMap * map,  char * key) {
 // Recuerde actualizar el índice.
 
 Pair * firstMap(HashMap * map) {
-    
-            
-
+if(map == NULL) return NULL;
+    for(long i = 0; i < map->capacity; i++){
+        if(map->buckets[i] != NULL && map->buckets[i]->key != NULL){
+            map->current = i;
+            return map->buckets[i];
+        }
+    }
     return NULL;
 }
 
 Pair * nextMap(HashMap * map) {
-
+    if(map == NULL || map->current == -1) return NULL;
+    for(long i = map->current + 1; i < map->capacity; i++){
+        if(map->buckets[i] != NULL && map->buckets[i]->key != NULL){
+            map->current = i;
+            return map->buckets[i];
+        }
+    }
     return NULL;
 }
 
