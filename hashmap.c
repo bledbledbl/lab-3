@@ -47,8 +47,13 @@ int is_equal(void* key1, void* key2){
 HashMap * createMap(long capacity) {
 
     HashMap * mapa = (HashMap *) malloc(sizeof(HashMap));
+    if(mapa == NULL) return NULL;
 
     mapa->buckets = (Pair **) calloc(capacity, sizeof(Pair *));
+    if(mapa->buckets == NULL){
+        free(mapa);
+        return NULL;
+    }
     
     mapa->size = 0;
     mapa->capacity = capacity;
@@ -171,8 +176,21 @@ Pair * nextMap(HashMap * map) {
 
 void enlarge(HashMap * map) {
     enlarge_called = 1; //no borrar (testing purposes)
+    Pair ** old_buckets = map->buckets;
+    long oldcapacity = map->capacity;
+    
+    map->capacity *= 2;
 
+    map->buckets = (Pair **) calloc(map->capacity, sizeof(Pair *));
+    map->size = 0;
 
+    for(long i = 0; i < oldcapacity; i++){
+        if(old_buckets[i] != NULL && old_buckets[i]->key != NULL){
+            insertMap(map, old_buckets[i]->key, old_buckets[i]->value);
+            free(old_buckets[i]);
+        }    
+    }
+    free(old_buckets);
 }
 
 
